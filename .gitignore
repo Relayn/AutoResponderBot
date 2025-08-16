@@ -1,0 +1,42 @@
+# --- Python ---
+# Игнорируем виртуальные окружения
+.venv/
+venv/
+env/
+
+# Игнорируем кэш Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Игнорируем файлы дистрибутивов
+build/
+dist/
+*.egg-info/
+*.egg
+
+# --- Docker ---
+# Игнорируем локальные данные Docker Compose
+docker-compose.override.yml
+
+# --- IDE (PyCharm, VSCode) ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Конфигурация и Секреты ---
+# КРИТИЧЕСКИ ВАЖНО: Никогда не добавляйте файлы с секретами в Git!
+.env*
+config.yaml
+
+# --- Тестирование и Инструменты ---
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Системные файлы (macOS, Windows) ---
+.DS_Store
+Thumbs.db
