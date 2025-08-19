@@ -40,3 +40,8 @@ htmlcov/
 # --- Системные файлы (macOS, Windows) ---
 .DS_Store
 Thumbs.db
+
+# --- База данных ---
+# Игнорируем файлы баз данных SQLite
+*.db
+*.db-journal*

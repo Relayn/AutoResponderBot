@@ -24,11 +24,19 @@ class SchedulerSettings(BaseModel):
     interval_seconds: int = 300
 
 
+class BehaviorSettings(BaseModel):
+    """Настройки, имитирующие поведение человека."""
+
+    min_delay_seconds: float = 5.0
+    max_delay_seconds: float = 15.0
+
+
 class BotSettings(BaseModel):
     """Общие настройки логики бота."""
 
     filters: FilterSettings = Field(default_factory=FilterSettings)
     scheduler: SchedulerSettings = Field(default_factory=SchedulerSettings)
+    behavior: BehaviorSettings = Field(default_factory=BehaviorSettings)
 
 
 # --- Основная модель настроек ---
@@ -49,10 +57,12 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
         yaml_file="config.yaml",
+        yaml_file_encoding="utf-8",
     )
 
     # Настройки из .env
     TELEGRAM_BOT_TOKEN: SecretStr
+    DATABASE_URL: str = "sqlite:///bot_database.db"
 
     # Настройки из config.yaml
     bot: BotSettings
@@ -66,9 +76,20 @@ class Settings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
-        """Определяем источники конфигурации."""
+        """
+        Определяем источники и приоритет загрузки конфигурации.
+
+        Порядок:
+        1. Аргументы инициализации (для тестов).
+        2. Переменные окружения.
+        3. .env файл.
+        4. config.yaml файл.
+        5. Файлы секретов Docker.
+        """
         return (
+            init_settings,
             env_settings,
             dotenv_settings,
             YamlConfigSettingsSource(settings_cls),
+            file_secret_settings,
         )
