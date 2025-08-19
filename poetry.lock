@@ -1211,4 +1211,4 @@ test = ["covdefaults (>=2.3)", "coverage (>=7.2.7)", "coverage-enable-subprocess
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11"
-content-hash = "fc2f5e49f038ae382bea013d4c00024318d678697e546f6fea0bd9bc99252a4e"
+content-hash = "572f8a6effdd3031c79a0f1ec837515a29a37e2efb44db2fa774439ec88ef9f2"
